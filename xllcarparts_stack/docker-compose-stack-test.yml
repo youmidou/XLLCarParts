@@ -1,0 +1,38 @@
+#需要翻墙下载 就需要在本地下载好 在Copy到远端Docker->images里
+#正式服部署 Ubuntu 22.04
+services:  # 定义所有需要运行的服务
+
+  nats:
+    image: nats
+    #platform: linux/amd64  # 明确指定镜像架构为 x86_64
+    ports:
+      - 4222:4222
+  etcd:
+    image: bitnami/etcd
+    #platform: linux/amd64  # 明确指定镜像架构为 x86_64
+    environment:
+      - ALLOW_NONE_AUTHENTICATION=yes
+    ports:
+      - 2379:2379
+
+  redis:  # redis 服务
+    image: redis:latest  # 使用最新的 redis 镜像
+    platform: linux/amd64  # 明确指定镜像架构为 x86_64
+    container_name: redis_6378  # 容器名称，方便管理
+    ports:
+      - "6378:6378"  # 将主机63791端口映射到容器6379端口
+    volumes:
+      - ./xllcarparts_data/redis_data:/data  # 挂载主机目录到容器，实现数据持久化
+    command: redis-server --port 6378 --save 900 1 --save 300 10 --save 60 10000  # 启动 redis 并设置持久化策略
+    restart: unless-stopped  # 容器异常退出时自动重启，除非手动停止
+    networks:
+      - xllcarparts_network  # 连接到 xllcarparts_network 网络，便于与其他服务通信
+
+
+volumes:
+  redis_data:  # 定义 redis_data 卷，用于持久化存储
+    driver: local  # 使用本地驱动
+
+networks:
+  xllcarparts_network:
+    driver: bridge
