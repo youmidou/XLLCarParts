@@ -1,0 +1,16 @@
+syntax = "proto3";
+option go_package = "./pbs";
+package pbs;
+/*
+  登录服务器
+说明:
+  1:访问->登录服务器协议;
+*/
+
+//game服授权验证
+message Net_Login_AuthorizationVerificationReq {
+  string NetId = 1;//也是 IPAddress地址
+}
+message Net_Login_AuthorizationVerificationRet {
+  string NetId = 1;//也是 IPAddress地址
+}

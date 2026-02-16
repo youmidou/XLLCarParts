@@ -1,0 +1,196 @@
+syntax = "proto3";
+option go_package = "./pb_admin";
+package pb_admin;
+/*
+	sys_admin_cmd
+
+added by yh @ 2024/04/30 11:36
+注意:后台运维操作命令 VerifyKey
+*/
+
+//后台->用户信息
+message Base_Admin_UserInfo{
+  int32 UserId =1;
+  string NickName=2;//昵称
+
+
+  int32 Permissions=10;
+}
+//后台服务器 管理员登录
+message Net_Admin_LoginReq{
+    string Account =1;//账号
+    string Password =2;//密码
+}
+
+message Net_Admin_LoginRet{
+  int32 Ret=1;//0:成功;1:失败;
+  Base_Admin_UserInfo UserInfo =2;//游戏服务器基本信息
+}
+//后台服务器 管理员登出
+message Net_Admin_LogoutReq{
+}
+
+message Net_Admin_LogoutRet{
+  int32 Ret=1;//0:成功;1:失败;
+}
+
+
+//游戏服务器基本信息
+message Base_Admin_GameInfo{
+  string GameId=1;//游戏服务器Id
+  int32 AreaId =2;//区号
+  string AreaName =3;//区号
+  int32 GameUserNum=4;//游戏用户数量
+  int64 TotalConnectNum=5;//总连接数
+  int32 OnlineNum=6;//在线人数
+}
+//礼包物品信息
+message Base_Admin_GiftItemInfo{
+  int32 ItemId=1;//物品Id
+  int32 ItemNum=2;//物品数量
+}
+
+//============================================
+//获取游戏服务器基本信息
+message Net_Admin_GetGameInfoReq{
+  string GameServerId =1;//游戏服务器Id
+}
+message Net_Admin_GetGameInfoRet{
+  int32 Ret=1;//0:成功;1:失败;
+  Base_Admin_GameInfo GameInfo =2;//游戏服务器基本信息
+}
+
+//发送至玩家收件箱
+message Net_Admin_SendInboxReq{
+  string UserId=1;//目标用户Id
+  string Title =2;//标题
+  string Content=3;//内容
+  repeated Base_Admin_GiftItemInfo GiftItems=4;//礼包物品列表 最多8个物品
+
+}
+message Net_Admin_SendInboxRet{
+  int32 Ret=1;//0:成功;1:失败;
+  
+}
+
+//添加礼包
+message Net_Admin_AddGiftReq{
+    string UserId=1;//目标用户Id
+    int32 ItemId=2;//物品Id
+    int32 ItemNum=3;//物品数量
+
+}
+message Net_Admin_AddGiftRet{
+}
+
+
+//添加金币
+message Net_Admin_AddCoinsReq{
+
+}
+message Net_Admin_AddCoinsRet{
+}
+
+//获取当前在线玩家列表
+message Net_Admin_GetUserListReq{
+
+}
+message Net_Admin_GetUserListRet{
+  int32 Ret=1;//0:成功;1:失败;
+
+}
+
+
+//获取游戏服务器基本信息
+message Net_Admin_UpdateConfigReq{
+
+}
+message Net_Admin_UpdateConfigRet{
+  int32 Ret=1;//0:成功;1:失败;
+
+}
+
+//获取游戏服务器基本信息
+message Net_Admin_UserAddCurrencyReq{
+  string UserId=1;//玩家Id
+  int32 Coin=2;//金币
+  int32 Gold=3;//钻石
+
+}
+message Net_Admin_UserAddCurrencyRet{
+  int32 Ret=1;//0:成功;1:失败;
+  int32 UserCurrentCoin=4;//玩家当前金币
+  int32 UserCurrentGold=5;//玩家当前钻石
+}
+
+
+//执行一封邮件 System
+message Net_Admin_ExecuteEmailReq{
+  int32 EmailType =1;//0:普通邮件;1:系统邮件;2:;3:;
+  string Title=2;//邮件标题
+  string Content=3;//邮件内容
+  //礼包Id
+  string GiftId=4;
+}
+message Net_Admin_ExecuteEmailRet{
+  int32 Ret=1;//0:成功;1:失败;
+
+}
+
+message Net_Admin_DeleteRedisAllRoleCacheDataReq{
+}
+message Net_Admin_DeleteRedisAllRoleCacheDataRet{
+  int32 Ret=1;//0:成功;1:失败;
+}
+
+
+//作弊
+message Net_Admin_CheatReq{
+
+
+}
+message Net_Admin_CheatRet{
+
+}
+//删除玩家账号
+message Net_Admin_DeleteAccountReq{
+
+
+}
+message Net_Admin_DeleteAccountRet{
+
+}
+
+//添加玩家金币
+message Net_Admin_AddPlayerCoinReq{
+      string PId =1;//玩家Id
+      int32 AddCoin=2;//添加金币
+
+}
+message Net_Admin_AddPlayerCoinRet{
+    int32 Ret =1;//0:成功;1:失败;2:玩家不存在;
+    int32   Coin=2;//玩家金币
+}
+
+//添加玩家钻石
+message Net_Admin_AddPlayerGoldReq{
+  string PId =1;//玩家Id
+  int32 AddGold=2;//添加钻石
+
+}
+message Net_Admin_AddPlayerGoldRet{
+  int32 Ret =1;//0:成功;1:失败;2:玩家不存在;
+  int32   Gold=2;//玩家金币
+}
+
+//添加系统邮件->发送所有玩家
+message Net_Admin_AddSystemEmailReq{
+  string PId =1;//玩家Id
+  int32 AddGold=2;//添加钻石
+
+}
+message Net_Admin_AddSystemEmailRet{
+  int32 Ret =1;//0:成功;1:失败;2:玩家不存在;
+  int32   Gold=2;//玩家金币
+}
+

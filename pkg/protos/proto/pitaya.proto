@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package protos;
+
+option go_package = "ricebean/pkg/protos;protos";
+
+import "pbs_common.proto";
+
+service Pitaya {
+    //转发节点服务器消息
+    rpc CallForwarding(Net_InternalForwardingMessageReq) returns (Net_InternalForwardingMessageRet);
+    rpc PushToUser(Net_InternalPushMessageReq) returns (Net_InternalPushMessageRet);
+    rpc SessionBindRemote(Net_BindUserIdReq) returns (Net_BindUserIdRet);
+    rpc KickUser(Net_KickUserReq) returns (Net_KickUserRet);
+}

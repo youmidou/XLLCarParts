@@ -1,0 +1,21 @@
+syntax = "proto3";
+option go_package = "./pbs";
+package pbs;
+/*
+  内部访问-日志服务器的日志收集
+规则:
+1:各种子游戏服务器发送到日志服务器;
+*/
+//游戏日志信息
+message Base_Log_GameCollectorLogInfo {
+  string LogMsg = 1;//日志消息
+}
+
+message Net_Log_GameCollectorLogReq {
+    string GameId =1;//游戏服务器Id
+    Base_Log_GameCollectorLogInfo GameCollectorLogInfo =2;//游戏日志
+}
+message Net_Log_GameCollectorLogRet {
+  int32 Ret=1;//0:成功；1:失败；
+}
+

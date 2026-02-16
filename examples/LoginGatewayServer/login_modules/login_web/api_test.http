@@ -1,0 +1,20 @@
+
+### GET request with JSON body
+GET http://127.0.0.1:8888/api/login
+Content-Type: application/json
+
+{
+  "DeviceId": "273333"
+
+}
+###  //"Credential": "333222"
+
+### POST request with JSON body
+POST http://127.0.0.1:8888/api/login
+Content-Type: application/json
+
+{
+  "DeviceId": "273333"
+
+}
+###  //"Credential": "333222"

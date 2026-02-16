@@ -1,0 +1,13 @@
+syntax = "proto3";
+option go_package = "./pbs";
+package pbs;
+/*
+  游戏服务器admin消息
+
+*/
+message Base_Game_Admin_ServerInfo1 {
+}
+
+message Net_Game_Admin_GetGameInfoReq{
+
+}

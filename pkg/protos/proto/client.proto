@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package protos;
+
+option go_package = "ricebean/pkg/protos;protos";
+/*
+  对接client前端消息结构包
+*/
+//客户端消息包
+message Base_Client_Packet {
+  int32 Length = 1;//长度
+  bytes Content=2;//内容
+}
+//客户端消息
+message Base_Client_Message {
+  int32 MsgId = 1;//消息id
+  string Route = 2;//路由地址
+  bytes Data=3;//数据
+}
+message Base_Client_HandshakeClientData {
+  string Platform = 1;//平台IOS,Android,PC
+  string AppVersion = 2;//包版本
+  string ResVersion=3;//资源版本
+}
+//session 握手数据
+message Base_Client_HandshakeData {
+  // Sys = 1;//
+  //map<string, string> User = 2;//
+}

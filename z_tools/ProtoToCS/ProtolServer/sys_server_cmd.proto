@@ -1,0 +1,28 @@
+syntax = "proto3";
+option go_package = "./pbs";
+package pbs;
+//进程服务器
+enum EServer {
+  ServerIdle=0;
+  LoginServer=1;
+  GameServer =2;
+  LogServer=4;
+  AdminServer=5;//
+}
+enum Cmd {
+  CmdIdle = 0; //空置占位没用
+/*
+  DataAccess_Lobby_DeleteUser=2;//删除用户
+  DataAccess_Lobby_InitUser=3;//初始化用户
+  DataAccess_Lobby_SaveUser=4;//保存用户
+
+  DataAccess_Room_CreateRole =301;//创建角色
+  DataAccess_Room_DeleteRole =302;//删除角色
+  DataAccess_Room_InitRole =303;//初始化角色
+  DataAccess_Room_SaveRole =304;//保存角色
+  Room_Room_EnterRoom =1000;
+  Room_Room_LeaveRoom =1002;
+  */
+
+}
+

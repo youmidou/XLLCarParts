@@ -1,0 +1,96 @@
+syntax = "proto3";
+option go_package = "ricebean/pkg/protos;protos";
+package protos;
+
+enum MsgType {
+    Request = 0;//客户端请求
+    //Notify = 1;//通知
+    Response = 2;//回复客户端
+    Push = 3;//推送子节点
+}
+//消息包
+message Base_Packet {
+  int32 Length = 1;//长度
+  bytes Content=2;//内容
+}
+//消息
+message Base_CMessage {
+  int32 MsgId = 1;//消息id
+  string Route = 2;//路由地址
+  bytes Data=3;//数据
+}
+
+enum RPCType {
+  Sys = 0;//系统消息
+  User = 1;//用户消息
+}
+message Base_Session {
+  int64 Id = 1;//sessionId
+  string Uid = 2;//userId
+  bytes Data = 3;//
+}
+message Base_Error {
+  string Code = 1;//
+  string Msg = 2;
+  map<string, string> Metadata = 3;
+}
+//内部消息
+message Base_InternalMessage{
+  string Route = 1;//路由地址
+  int32 MsgId = 2;//消息Id
+  bytes Data = 3;//数据
+  //bool Err =4;// 是否是错误消息
+}
+//====todo=====================================================
+
+//内部消息game网关--转发-->其它节点服务器
+message Net_InternalForwardingMessageReq {
+  string Reply = 6;//回复
+  RPCType Type = 1;
+  Base_Session Session = 2;
+  Base_InternalMessage Msg = 3;
+  string FrontendID = 4;//前端Id
+  bytes Metadata = 5;//
+
+}
+//--返回game网关消息
+message Net_InternalForwardingMessageRet {
+  int32 Ret =1;//0:成功;
+  Base_Error Error = 2;
+  Base_InternalMessage Msg = 3;//返回消息
+}
+//推送消息Push
+message Net_InternalPushMessageReq {
+  string Route = 1;
+  string Uid = 2;
+  bytes Data = 3;
+}
+message Net_InternalPushMessageRet {
+  int32 Ret =1;//0:成功;
+  Base_Error Error = 2;
+  Base_InternalMessage Msg = 3;//返回消息
+}
+
+//绑定用户Id请求
+message Net_BindUserIdReq {
+  string Uid = 1;
+  string Fid = 2;
+}
+message Net_BindUserIdRet {
+  int32 Ret =1;//0:成功;
+  Base_Error Error = 2;
+  Base_InternalMessage Msg = 3;//返回消息
+}
+
+//踢出用户请求
+message Net_KickUserReq {
+  string UserId = 1;
+}
+//踢出回答
+message Net_KickUserRet {
+  bool Kicked = 1;
+}
+//服务器信息
+message Base_ServerInfo {
+  string ServerId =1;
+}
